@@ -10,13 +10,7 @@ COLUMNS = ["order_id", "customer_id"]
 
 @pytest.fixture(scope="session")
 def spark():
-    session = (
-        SparkSession.builder.master("local[1]")
-        .appName("tests")
-        .config("spark.driver.extraJavaOptions", "--add-opens=java.base/javax.security.auth=ALL-UNNAMED")
-        .config("spark.executor.extraJavaOptions", "--add-opens=java.base/javax.security.auth=ALL-UNNAMED")
-        .getOrCreate()
-    )
+    session = SparkSession.builder.master("local[1]").appName("tests").getOrCreate()
     yield session
     session.stop()
 

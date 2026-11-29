@@ -21,6 +21,8 @@ jobs:
         run: ruff check src tests
 
       - name: Test
+        env:
+          JAVA_TOOL_OPTIONS: "--add-opens=java.base/javax.security.auth=ALL-UNNAMED"
         run: pytest
 
   deploy:
