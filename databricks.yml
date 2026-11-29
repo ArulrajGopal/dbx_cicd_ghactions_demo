@@ -1,0 +1,28 @@
+# Bundle definition: one codebase, configured per environment (Point 3)
+bundle:
+  name: orders_pipeline
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog the job reads from and writes to
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405613053341485.5.azuredatabricks.net/
+    variables:
+      catalog: dev
+
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-3333333333333333.3.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: prod

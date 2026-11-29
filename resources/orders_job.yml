@@ -1,0 +1,17 @@
+# Job defined once; the catalog comes from the target (Point 3)
+resources:
+  jobs:
+    orders_etl:
+      name: orders-etl-${bundle.target}
+      tasks:
+        - task_key: transform_orders
+          job_cluster_key: etl_cluster
+          spark_python_task:
+            python_file: ../src/etl/main.py
+            parameters: ["--catalog", "${var.catalog}"]
+      job_clusters:
+        - job_cluster_key: etl_cluster
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_DS3_v2   # Azure node type; change for AWS/GCP
+            num_workers: 1
