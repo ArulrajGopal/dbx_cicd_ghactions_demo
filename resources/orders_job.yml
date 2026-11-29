@@ -11,3 +11,5 @@ resources:
             parameters: ["--catalog", "${var.catalog}"]
       environments:
         - environment_key: default
+          spec:
+            client: "2"
